@@ -1,0 +1,149 @@
+:root {
+    --bg: #fbf5ee;
+    --card: #fff;
+    --ink: #2e0808;
+    --accent: #ffaa3c;
+    --mark: #ffda54;
+    --line: #cfd5ee
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0
+}
+
+body {
+    font: 16px/1.5 "Atkinson Hyperlegible", sans-serif;
+    background: var(--bg);
+    color: var(--ink)
+}
+
+h1,
+h2 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    line-height: 1.15
+}
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+    height: 100vh
+}
+
+.chat {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 12px
+}
+
+#log {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px
+}
+
+.msg {
+    max-width: 80%;
+    padding: 8px 14px;
+    border-radius: 14px 14px 14px 2px;
+    background: var(--bg);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+.user {
+    align-self: flex-end;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 14px 14px 2px 14px
+}
+
+#examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+button,
+input {
+    font: inherit;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: var(--card);
+    color: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+form {
+    display: flex;
+    gap: 8px
+}
+
+input {
+    flex: 1;
+    min-width: 0
+}
+
+form button {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent)
+}
+
+:focus-visible {
+    outline: 3px solid var(--mark)
+}
+
+aside {
+    border-left: 2px solid var(--line);
+    padding-left: 20px
+}
+
+dt {
+    margin-top: 18px;
+    font-size: 14px;
+    opacity: .75
+}
+
+dd {
+    font-weight: 700;
+    overflow-wrap: anywhere
+}
+
+#intent {
+    background: var(--mark);
+    display: inline-block;
+    padding: 0 6px
+}
+
+@media(max-width:720px) {
+    main {
+        grid-template-columns: 1fr;
+        height: auto
+    }
+
+    #log {
+        height: 55vh;
+        flex: none
+    }
+
+    aside {
+        border: 0;
+        padding: 0
+    }
+}

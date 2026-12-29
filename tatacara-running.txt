@@ -1,0 +1,23 @@
+Cara menjalankan chatbot (Note for myself)
+
+A. CARA RUNNING
+1. Buka folder chatbot-kursus-new di VS Code, lalu buka terminal.
+2. Kalau belum ada (.venv) di depan prompt:
+   .venv\Scripts\activate
+3. Jalankan server:
+   uvicorn app.main:app --reload
+4. Tunggu sampai muncul "Application startup complete".
+5. Buka di browser:
+   Chatbot      : http://127.0.0.1:8000
+   Dokumentasi  : http://127.0.0.1:8000/docs
+
+B. MEMATIKAN
+Klik terminal, lalu tekan Ctrl + C
+
+C. KALAU ERROR
+- "Python was not found"          : pakai py, bukan python
+- "running scripts is disabled"   : jalankan
+  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+  lalu aktifkan lagi
+- "uvicorn is not recognized"     : venv belum aktif (ulangi B2)
+- "Taruh answer.json di ..."      : answer.json belum ada di app\pipeline\
