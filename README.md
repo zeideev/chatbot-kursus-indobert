@@ -10,14 +10,14 @@ Dialogue state tracking sederhana untuk lanjutan pertanyaan biaya
 Panel yang menampilkan hasil normalisasi, tebakan model, confidence, dan intent akhir
 
 ## Model dan Data
-Model dasar: indobenchmark/indobert-base-p1
-Model hasil fine-tuning: pixelbitter/indobert7030
-Data: sekitar 1.500 pertanyaan dari komentar media sosial penyedia kursus
+- Model dasar: indobenchmark/indobert-base-p1
+- Model hasil fine-tuning: pixelbitter/indobert7030
+- Data: sekitar 1.500 pertanyaan dari komentar media sosial penyedia kursus
 Split latih-validasi 70:30, dengan data uji terpisah (190 kalimat, 10 per intent)
-Pembagian Data : 
-- Data Validation : 411
-- Data Uji : 190
-- Data Latih : 957
+- Pembagian Data : 
+--- Data Validation : 411
+--- Data Uji : 190
+--- Data Latih : 957
 
 ## Hasil Evaluasi Model
 1. Akurasi Data Validasi : 89%
