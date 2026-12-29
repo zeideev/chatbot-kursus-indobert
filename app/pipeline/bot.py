@@ -39,13 +39,20 @@ class ChatBot:
         intent, model_intent, confidence, source = None, None, None, "konteks"
 
         # Lanjutan percakapan soal biaya
+        KURSUS = {
+            "coding": "biaya_coding",
+            "desain": "biaya_design", "design": "biaya_design",
+            "hisensei": "biaya_hisensei", "inggris": "biaya_hisensei",
+            "matematika": "biaya_hisensei", "bimbel": "biaya_hisensei",
+        }
+        PENGISI = {"biaya", "harga", "berapa", "kalau", "untuk", "yang", "kursus",
+                   "kelas", "kak", "ka", "ya", "dong", "saja", "mau", "lihat"}
+
         if last == "biaya":
-            if "coding" in normalized:
-                intent = "biaya_coding"
-            elif "desain" in normalized or "design" in normalized:
-                intent = "biaya_design"
-            elif any(k in normalized for k in ["hisensei", "inggris", "mtk", "matematika", "bimbel"]):
-                intent = "biaya_hisensei"
+            words = [w.removesuffix("nya") for w in normalized.split()]
+            if all(w in KURSUS or w in PENGISI or not w for w in words):
+                intent = next((KURSUS[w] for w in words if w in KURSUS), None)
+
 
         if intent is None:
             model_intent, confidence = self.predict(text)
