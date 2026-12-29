@@ -1,6 +1,6 @@
 # Chatbot Layanan Kursus (IndoBERT)
 
-Chatbot berbahasa Indonesia untuk menjawab pertanyaan seputar kursus coding, desain, bahasa Inggris, dan matematika. Berawal dari proyek skripsi berupa bot Telegram, lalu dikembangkan menjadi aplikasi web dengan FastAPI.
+Chatbot berbahasa Indonesia untuk menjawab pertanyaan seputar kursus coding, desain, bahasa Inggris, dan matematika menggunakan IndoBERT. 
 
 ## Fitur
 Klasifikasi 19 intent dengan IndoBERT hasil fine-tuning
