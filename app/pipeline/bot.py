@@ -12,6 +12,15 @@ from .normalizer import normalize_slang
 HERE = Path(__file__).parent
 MODEL_PATH = os.getenv("MODEL_PATH", "pixelbitter/indobert7030")
 
+KURSUS = {
+    "coding": "biaya_coding",
+    "desain": "biaya_design", "design": "biaya_design",
+    "hisensei": "biaya_hisensei", "inggris": "biaya_hisensei",
+    "matematika": "biaya_hisensei", "bimbel": "biaya_hisensei",
+}
+PENGISI = {"biaya", "harga", "berapa", "kalau", "untuk", "yang", "kursus",
+           "kelas", "kak", "ka", "ya", "dong", "saja", "mau", "lihat"}
+
 
 class ChatBot:
     def __init__(self):
@@ -38,21 +47,11 @@ class ChatBot:
         last = self.dialog.get_last_intent(session_id)
         intent, model_intent, confidence, source = None, None, None, "konteks"
 
-        # Lanjutan percakapan soal biaya
-        KURSUS = {
-            "coding": "biaya_coding",
-            "desain": "biaya_design", "design": "biaya_design",
-            "hisensei": "biaya_hisensei", "inggris": "biaya_hisensei",
-            "matematika": "biaya_hisensei", "bimbel": "biaya_hisensei",
-        }
-        PENGISI = {"biaya", "harga", "berapa", "kalau", "untuk", "yang", "kursus",
-                   "kelas", "kak", "ka", "ya", "dong", "saja", "mau", "lihat"}
-
+        # Lanjutan biaya hanya kalau pesannya tidak membawa topik lain
         if last == "biaya":
             words = [w.removesuffix("nya") for w in normalized.split()]
             if all(w in KURSUS or w in PENGISI or not w for w in words):
                 intent = next((KURSUS[w] for w in words if w in KURSUS), None)
-
 
         if intent is None:
             model_intent, confidence = self.predict(text)
