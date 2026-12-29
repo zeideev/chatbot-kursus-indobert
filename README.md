@@ -23,6 +23,11 @@ Split latih-validasi 70:30, dengan data uji terpisah (190 kalimat, 10 per intent
 1. Akurasi Data Validasi : 89%
 2. Akurasi Data Uji : 90%
 
+## Keterbatasan 
+- Chatbot masih menggunakan bahasa Indonesia
+- Sapaan, teks sangat pendek, dan typo berat belum ditangani dengan baik
+- Masih ada kekeliruan antara intent kursuscoding dan info_coding dikarenakan kalimat mereka hampir sama 
+
 ## Cara Menggunakan Bot
 1. Salin `answer.json` ke `app/pipeline/`.
 2. `python -m venv .venv` 
