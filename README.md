@@ -1,10 +1,31 @@
 # Chatbot Layanan Kursus (IndoBERT)
 
-Klasifikasi intent dengan IndoBERT, normalisasi slang, aturan fallback, dan dialogue state tracking, disajikan lewat FastAPI.
+Chatbot berbahasa Indonesia untuk menjawab pertanyaan seputar kursus coding, desain, bahasa Inggris, dan matematika. Berawal dari proyek skripsi berupa bot Telegram, lalu dikembangkan menjadi aplikasi web dengan FastAPI.
 
-## Menjalankan
+## Fitur
+Klasifikasi 19 intent dengan IndoBERT hasil fine-tuning
+Normalisasi kata tidak baku (misalnya brp menjadi berapa)
+Aturan fallback dan kata kunci
+Dialogue state tracking sederhana untuk lanjutan pertanyaan biaya
+Panel yang menampilkan hasil normalisasi, tebakan model, confidence, dan intent akhir
+
+## Model dan Data
+Model dasar: indobenchmark/indobert-base-p1
+Model hasil fine-tuning: pixelbitter/indobert7030
+Data: sekitar 1.500 pertanyaan dari komentar media sosial penyedia kursus
+Split latih-validasi 70:30, dengan data uji terpisah (190 kalimat, 10 per intent)
+Pembagian Data : 
+- Data Validation : 411
+- Data Uji : 190
+- Data Latih : 957
+
+## Hasil Evaluasi Model
+1. Akurasi Data Validasi : 89%
+2. Akurasi Data Uji : 90%
+
+## Cara Menggunakan Bot
 1. Salin `answer.json` ke `app/pipeline/`.
-2. `python -m venv .venv` lalu aktifkan.
+2. `python -m venv .venv` 
 3. `pip install -r requirements.txt`
 4. `uvicorn app.main:app --reload`
 5. Buka http://127.0.0.1:8000
