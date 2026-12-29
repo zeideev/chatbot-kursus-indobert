@@ -3,11 +3,11 @@
 Chatbot berbahasa Indonesia untuk menjawab pertanyaan seputar kursus coding, desain, bahasa Inggris, dan matematika menggunakan IndoBERT. 
 
 ## Fitur
-Klasifikasi 19 intent dengan IndoBERT hasil fine-tuning
-Normalisasi kata tidak baku (misalnya brp menjadi berapa)
-Aturan fallback dan kata kunci
-Dialogue state tracking sederhana untuk lanjutan pertanyaan biaya
-Panel yang menampilkan hasil normalisasi, tebakan model, confidence, dan intent akhir
+- Klasifikasi 19 intent dengan IndoBERT hasil fine-tuning
+- Normalisasi kata tidak baku (misalnya brp menjadi berapa)
+- Aturan fallback dan kata kunci
+- Dialogue state tracking sederhana untuk lanjutan pertanyaan biaya
+- Panel yang menampilkan hasil normalisasi, tebakan model, confidence, dan intent akhir
 
 ## Model dan Data
 - Model dasar: indobenchmark/indobert-base-p1
